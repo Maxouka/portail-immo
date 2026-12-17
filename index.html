@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accès protégé — Portail Privé</title>
+<style>
+  :root {
+    --bg1: #0f172a;
+    --bg2: #1e3a8a;
+    --card: rgba(255, 255, 255, 0.97);
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #cbd5e1;
+    --brand: #2563eb;
+    --brand-hover: #1d4ed8;
+    --err: #dc2626;
+    --err-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 20%, #1d4ed8 0%, var(--bg1) 55%, #020617 100%);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%;
+    max-width: 410px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px 28px 28px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    backdrop-filter: blur(12px);
+    animation: fadeIn .35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+  .shake { animation: shake .35s ease; }
+  .badge {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #38bdf8, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+  }
+  h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: -0.3px;
+  }
+  .sub {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .field { position: relative; margin-bottom: 14px; }
+  .inp {
+    width: 100%;
+    padding: 13px 44px 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    background: #fff;
+    color: var(--ink);
+  }
+  .inp:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+  .toggle-eye {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 4px 6px;
+    color: var(--muted);
+  }
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .remember input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+  .btn {
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .1s, opacity .15s, box-shadow .15s;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  }
+  .btn:hover:not(:disabled) { opacity: .95; transform: translateY(-1px); }
+  .btn:disabled { opacity: .65; cursor: wait; }
+  .status {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 20px;
+    color: var(--muted);
+  }
+  .status.err {
+    color: var(--err);
+    background: var(--err-bg);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .foot {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="badge" aria-hidden="true">🔒</div>
+    <h1>Accès Privé</h1>
+    <p class="sub">Cet espace est chiffré (AES-256).<br>Entrez le mot de passe pour continuer.</p>
+
+    <form id="unlockForm" autocomplete="off">
+      <div class="field">
+        <input id="pw" class="inp" type="password" placeholder="Mot de passe" autocomplete="current-password" autofocus required>
+        <button type="button" class="toggle-eye" id="toggleEye" aria-label="Afficher le mot de passe">👁️</button>
+      </div>
+      <label class="remember">
+        <input type="checkbox" id="rememberChk" checked>
+        <span>Rester connecté sur cet appareil</span>
+      </label>
+      <button type="submit" class="btn" id="submitBtn">Déverrouiller</button>
+    </form>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="foot">Chiffrement local de bout en bout · Aucune donnée en clair</div>
+  </main>
+
+<script>
+(() => {
+  const PAYLOAD_URL = "./payload.enc?v=e89f609e34";
+  const STORE_KEY = "pim_key_v1_e89f609e34";
+  const form = document.getElementById("unlockForm");
+  const pwInput = document.getElementById("pw");
+  const toggleEye = document.getElementById("toggleEye");
+  const rememberChk = document.getElementById("rememberChk");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("status");
+  const cardEl = document.getElementById("card");
+
+  let cachedPayloadPromise = null;
+
+  toggleEye.addEventListener("click", () => {
+    const show = pwInput.type === "password";
+    pwInput.type = show ? "text" : "password";
+    toggleEye.textContent = show ? "🙈" : "👁️";
+    pwInput.focus();
+  });
+
+  function setStatus(msg, isErr = false) {
+    statusEl.textContent = msg;
+    statusEl.className = isErr ? "status err" : "status";
+  }
+
+  function shakeCard() {
+    cardEl.classList.remove("shake");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("shake");
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToB64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function getPayload() {
+    if (!cachedPayloadPromise) {
+      cachedPayloadPromise = fetch(PAYLOAD_URL, { cache: "default" }).then(async (res) => {
+        if (!res.ok) throw new Error("Impossible de charger le contenu chiffré (" + res.status + ").");
+        return new Uint8Array(await res.arrayBuffer());
+      }).catch((err) => {
+        cachedPayloadPromise = null;
+        throw err;
+      });
+    }
+    return cachedPayloadPromise;
+  }
+
+  function parseEnvelope(buf) {
+    if (buf.length < 53) throw new Error("Fichier chiffré invalide.");
+    const magic = String.fromCharCode(buf[0], buf[1], buf[2], buf[3]);
+    if (magic !== "PIM1") throw new Error("Format de fichier inconnu.");
+    const compressed = buf[4] === 1;
+    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    const iterations = view.getUint32(5, false);
+    const salt = buf.slice(9, 25);
+    const iv = buf.slice(25, 37);
+    const ciphertext = buf.slice(37);
+    return { compressed, iterations, salt, iv, ciphertext };
+  }
+
+  async function deriveRawKey(password, salt, iterations) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey(
+      "raw",
+      enc.encode(password),
+      "PBKDF2",
+      false,
+      ["deriveBits"]
+    );
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+      baseKey,
+      256
+    );
+    return new Uint8Array(bits);
+  }
+
+  async function gunzip(bytes) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("Votre navigateur est trop ancien pour décompresser le portail.");
+    }
+    const ds = new DecompressionStream("gzip");
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
+  function injectLockButton(html) {
+    const snippet = `
+<button id="__pimLockBtn" title="Verrouiller l'accès" style="position:fixed;right:14px;bottom:14px;z-index:9999;border:1px solid rgba(15,23,42,.15);background:rgba(15,23,42,.88);color:#fff;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.25);backdrop-filter:blur(6px);">🔒 Verrouiller</button>
+<script>
+document.getElementById("__pimLockBtn")?.addEventListener("click", () => {
+  try { localStorage.removeItem("${STORE_KEY}"); } catch {}
+  try { sessionStorage.removeItem("${STORE_KEY}"); } catch {}
+  location.reload();
+});
+<\/script></body>`;
+    const idx = html.lastIndexOf("</body>");
+    return idx >= 0 ? html.slice(0, idx) + snippet + html.slice(idx + 7) : html + snippet;
+  }
+
+  async function decryptAndRender(rawKeyBytes, env) {
+    const aesKey = await crypto.subtle.importKey(
+      "raw",
+      rawKeyBytes,
+      { name: "AES-GCM" },
+      false,
+      ["decrypt"]
+    );
+    const plainBuf = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: env.iv },
+      aesKey,
+      env.ciphertext
+    );
+    let plainBytes = new Uint8Array(plainBuf);
+    if (env.compressed) {
+      plainBytes = await gunzip(plainBytes);
+    }
+    const html = new TextDecoder("utf-8").decode(plainBytes);
+    const finalHtml = injectLockButton(html);
+    document.open();
+    document.write(finalHtml);
+    document.close();
+  }
+
+  async function tryStoredKey() {
+    let saved = null;
+    try { saved = sessionStorage.getItem(STORE_KEY) || localStorage.getItem(STORE_KEY); } catch {}
+    if (!saved) return;
+    submitBtn.disabled = true;
+    setStatus("Déverrouillage automatique…");
+    try {
+      const buf = await getPayload();
+      const env = parseEnvelope(buf);
+      await decryptAndRender(b64ToBytes(saved), env);
+    } catch {
+      try { localStorage.removeItem(STORE_KEY); } catch {}
+      try { sessionStorage.removeItem(STORE_KEY); } catch {}
+      submitBtn.disabled = false;
+      setStatus("");
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const password = pwInput.value;
+    if (!password) return;
+    if (!window.crypto || !window.crypto.subtle) {
+      setStatus("Le chiffrement nécessite une connexion HTTPS.", true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setStatus("Chargement et vérification…");
+    try {
+      const buf = await getPayload();
+      const env = parseEnvelope(buf);
+      const rawKey = await deriveRawKey(password, env.salt, env.iterations);
+      const keyB64 = bytesToB64(rawKey);
+      // Test decryption before saving key
+      const aesKey = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
+      const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: env.iv }, aesKey, env.ciphertext);
+
+      try {
+        sessionStorage.setItem(STORE_KEY, keyB64);
+        if (rememberChk.checked) localStorage.setItem(STORE_KEY, keyB64);
+        else localStorage.removeItem(STORE_KEY);
+      } catch {}
+
+      let plainBytes = new Uint8Array(plainBuf);
+      if (env.compressed) plainBytes = await gunzip(plainBytes);
+      const html = new TextDecoder("utf-8").decode(plainBytes);
+      const finalHtml = injectLockButton(html);
+      document.open();
+      document.write(finalHtml);
+      document.close();
+    } catch (err) {
+      submitBtn.disabled = false;
+      if (err && (err.name === "OperationError" || String(err).includes("OperationError"))) {
+        setStatus("Mot de passe incorrect.", true);
+        shakeCard();
+        pwInput.select();
+      } else {
+        setStatus(err?.message || "Erreur lors du déverrouillage.", true);
+      }
+    }
+  });
+
+  // Pre-fetch encrypted payload in background for faster unlock
+  getPayload().catch(() => {});
+  tryStoredKey();
+})();
+</script>
+</body>
+</html>
